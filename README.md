@@ -5,8 +5,8 @@
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://vshymanskyy.github.io/StandWithUkraine/)
 
 # Github Stats & Most Used languages:
-![Stats](https://github-readme-stats.vercel.app/api?username=Mr-Method&show_icons=true&count_private=true&theme=react&hide_border=true&bg_color=0D1117)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Mr-Method&langs_count=8&count_private=true&layout=compact&theme=react&hide_border=true&bg_color=0D1117)
+![Stats](./profile/stats.svg)
+![Top Languages](./profile/top-langs.svg)
 
 # Languages
 ![Perl](https://img.shields.io/badge/Perl-39457E?style=for-the-badge&logo=perl&logoColor=white)

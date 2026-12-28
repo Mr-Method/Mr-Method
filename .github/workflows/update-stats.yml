@@ -1,0 +1,41 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    # Оновлювати статистику щодня о 00:00 UTC
+    - cron: '0 0 1 * *'
+  workflow_dispatch: # Дозволяє запускати оновлення вручну
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Stats Card
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          token: ${{ secrets.STATS_TOKEN }}
+          card: stats
+          options: 'username=Mr-Method&show_icons=true&count_private=true&theme=react&hide_border=true&bg_color=0D1117'
+          path: profile/stats.svg
+
+      - name: Generate Top Languages Card
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          token: ${{ secrets.STATS_TOKEN }}
+          card: top-langs
+          options: 'username=Mr-Method&langs_count=8&count_private=true&layout=compact&theme=react&hide_border=true&bg_color=0D1117'
+          path: profile/top-langs.svg
+
+      - name: Commit and Push SVG files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@github.com"
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update GitHub stats"
+          git push
